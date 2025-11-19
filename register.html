@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgentTrust – Agent Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius: 12px;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5e7eb;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-nav-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-nav:hover {
+      background: #e5e7eb;
+    }
+
+    .page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      max-width: 520px;
+      width: 100%;
+      padding: 1.75rem 1.75rem 1.5rem;
+    }
+
+    .card-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 0.55rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .field-label span {
+      color: #dc2626;
+    }
+
+    .input, select, textarea {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+      outline: none;
+      background: #f9fafb;
+      transition: 0.15s ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .password-checks {
+      font-size: 0.8rem;
+      padding-left: 0.6rem;
+      color: var(--muted);
+    }
+
+    .password-checks div {
+      margin-top: 0.1rem;
+    }
+
+    .btn-submit {
+      margin-top: 0.5rem;
+      width: 100%;
+      border-radius: 999px;
+      padding: 0.6rem;
+      border: none;
+      background: var(--primary);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+      box-shadow: 0 7px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .extra {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .extra a {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding-inline: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">AT</div>
+        <span>AgentTrust</span>
+      </div>
+      <div class="nav-auth">
+        <a href="index.html" class="btn-nav">Home</a>
+        <a href="login.html" class="btn-nav btn-nav-primary">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <div class="card-header">
+        <div class="badge">👤 Agent registration</div>
+        <h1 class="card-title">Create your AgentTrust profile</h1>
+        <p class="card-subtitle">
+          Fill in your basic details plus your real estate experience so clients can see what you’ve achieved.
+        </p>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <!-- Names -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+          <div class="field-group">
+            <label class="field-label" for="firstName">First Name <span>*</span></label>
+            <input id="firstName" name="firstName" type="text" class="input" placeholder="e.g. Jane" required minlength="2" />
+            <p id="firstNameError" class="error">Please enter your first name (at least 2 characters).</p>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="lastName">Last Name <span>*</span></label>
+            <input id="lastName" name="lastName" type="text" class="input" placeholder="e.g. Mwangi" required minlength="2" />
+            <p id="lastNameError" class="error">Please enter your last name (at least 2 characters).</p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label class="field-label" for="email">Email <span>*</span></label>
+          <input id="email" name="email" type="email" class="input" placeholder="e.g. jane@example.com" required />
+          <p id="emailError" class="error">Please provide a valid email address.</p>
+          <p class="hint">This will be your login email.</p>
+        </div>
+
+        <!-- Gender -->
+        <div class="field-group">
+          <label class="field-label" for="gender">Gender</label>
+          <select id="gender" name="gender" class="input">
+            <option value="">Prefer not to say</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <!-- Extra agent details -->
+        <div class="field-group">
+          <label class="field-label" for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" class="input" placeholder="e.g. +2547..." />
+          <p class="hint">Shown to clients on your profile.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="agency">Agency / Company (optional)</label>
+          <input id="agency" name="agency" type="text" class="input" placeholder="e.g. Prime Homes Ltd" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="experience">Years of experience</label>
+          <select id="experience" name="experience" class="input">
+            <option value="">Select years</option>
+            <option value="0-1">0–1 years</option>
+            <option value="2-3">2–3 years</option>
+            <option value="4-6">4–6 years</option>
+            <option value="7+">7+ years</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="license">License / Registration ID (optional)</label>
+          <input id="license" name="license" type="text" class="input" placeholder="e.g. EARB-12345" />
+          <p class="hint">In a real system, this would be verified.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="specialties">Specializations (optional)</label>
+          <input id="specialties" name="specialties" type="text" class="input" placeholder="e.g. Student housing, apartments, land" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="achievements">Achievements & who you’ve worked with</label>
+          <textarea id="achievements" name="achievements" class="input" placeholder="e.g. Closed 80+ rentals in Nairobi, worked with ABC Developers, XYZ University Housing..."></textarea>
+          <p class="hint">This will appear on your profile for clients to see.</p>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" for="password">Password <span>*</span></label>
+          <input id="password" name="password" type="password" class="input" placeholder="Create a strong password" required />
+          <div class="password-checks">
+            <div id="pwLen">• At least 8 characters</div>
+            <div id="pwUpper">• At least one uppercase letter</div>
+            <div id="pwLower">• At least one lowercase letter</div>
+            <div id="pwNumber">• At least one number</div>
+            <div id="pwSymbol">• At least one special character</div>
+          </div>
+          <p id="passwordError" class="error">Please use a stronger password that meets the requirements.</p>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="field-group">
+          <label class="field-label" for="confirmPassword">Confirm password <span>*</span></label>
+          <input id="confirmPassword" name="confirmPassword" type="password" class="input" placeholder="Repeat your password" required />
+          <p id="confirmError" class="error">Passwords do not match.</p>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit" disabled>
+          Create agent account
+        </button>
+
+        <p class="extra">
+          Already registered?
+          <a href="login.html">Login here</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    AgentTrust – Agent Registration Prototype · Frontend only, no real accounts yet.
+  </footer>
+
+  <script>
+    // Defensive registration script: wait for DOM and guard element access
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+      if (!form) return;
+
+      const $ = id => document.getElementById(id);
+
+      const firstName = $('firstName');
+      const lastName = $('lastName');
+      const email = $('email');
+      const password = $('password');
+      const confirm = $('confirmPassword');
+      const submitBtn = $('submitBtn');
+
+      const firstNameError = $('firstNameError');
+      const lastNameError = $('lastNameError');
+      const emailError = $('emailError');
+      const passwordError = $('passwordError');
+      const confirmError = $('confirmError');
+
+      const pwLen = $('pwLen');
+      const pwUpper = $('pwUpper');
+      const pwLower = $('pwLower');
+      const pwNumber = $('pwNumber');
+      const pwSymbol = $('pwSymbol');
+
+      function checkPasswordRules(pw) {
+        return {
+          length: pw.length >= 8,
+          upper: /[A-Z]/.test(pw),
+          lower: /[a-z]/.test(pw),
+          number: /[0-9]/.test(pw),
+          symbol: /[^A-Za-z0-9]/.test(pw),
+        };
+      }
+
+      function updatePwChecks(pw) {
+        const res = checkPasswordRules(pw);
+        if (pwLen) pwLen.style.color = res.length ? 'var(--success)' : 'var(--muted)';
+        if (pwUpper) pwUpper.style.color = res.upper ? 'var(--success)' : 'var(--muted)';
+        if (pwLower) pwLower.style.color = res.lower ? 'var(--success)' : 'var(--muted)';
+        if (pwNumber) pwNumber.style.color = res.number ? 'var(--success)' : 'var(--muted)';
+        if (pwSymbol) pwSymbol.style.color = res.symbol ? 'var(--success)' : 'var(--muted)';
+        return Object.values(res).every(Boolean);
+      }
+
+      function validateName(field, errorEl) {
+        if (!field || !errorEl) return false;
+        if (!field.value.trim() || field.value.trim().length < 2) {
+          errorEl.style.display = 'block';
+          return false;
+        }
+        errorEl.style.display = 'none';
+        return true;
+      }
+
+      function validateEmail() {
+        if (!email || !email.value.trim() || !email.checkValidity()) {
+          if (emailError) emailError.style.display = 'block';
+          return false;
+        }
+        if (emailError) emailError.style.display = 'none';
+        return true;
+      }
+
+      function validateConfirm() {
+        if (!confirm || !password) return false;
+        if (!confirm.value.trim() || confirm.value !== password.value) {
+          if (confirmError) confirmError.style.display = 'block';
+          return false;
+        }
+        if (confirmError) confirmError.style.display = 'none';
+        return true;
+      }
+
+      function updateSubmitState() {
+        const namesOk = validateName(firstName, firstNameError) && validateName(lastName, lastNameError);
+        const emailOk = validateEmail();
+        const pwOk = updatePwChecks(password ? password.value : '');
+        const confirmOk = validateConfirm();
+
+        if (passwordError) passwordError.style.display = pwOk ? 'none' : 'block';
+
+        if (submitBtn) submitBtn.disabled = !(namesOk && emailOk && pwOk && confirmOk);
+      }
+
+      if (firstName) firstName.addEventListener('input', updateSubmitState);
+      if (lastName) lastName.addEventListener('input', updateSubmitState);
+      if (email) email.addEventListener('input', updateSubmitState);
+      if (password) {
+        password.addEventListener('input', () => {
+          updatePwChecks(password.value);
+          validateConfirm();
+          updateSubmitState();
+        });
+      }
+      if (confirm) {
+        confirm.addEventListener('input', () => {
+          validateConfirm();
+          updateSubmitState();
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        updateSubmitState();
+        if (submitBtn && submitBtn.disabled) return;
+
+        alert('Agent account created (simulated). Redirecting to login...');
+        window.location.href = 'login.html';
+      });
+
+      updateSubmitState();
+    });
+  </script>
+</body>
+</html>

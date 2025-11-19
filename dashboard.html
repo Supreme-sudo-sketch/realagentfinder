@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgentTrust – Agent Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius: 12px;
+      --success: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5e7eb;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e0f2fe;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      color: #0369a1;
+    }
+
+    .logout-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .logout-link:hover {
+      color: #dc2626;
+    }
+
+    .page {
+      flex: 1;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 1.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+      gap: 1.25rem;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 7px 25px rgba(15, 23, 42, 0.06);
+      padding: 1rem 1.1rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .profile-role {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .profile-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .meta-box {
+      background: #f9fafb;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      padding: 0.55rem 0.6rem;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .meta-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .pill-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.8rem;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn:hover {
+      background: #e5e7eb;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+    }
+
+    .list {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-text {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.4rem 0.6rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .activity-main {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .activity-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .activity-time {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .mini-badge {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 0.75rem 0.5rem 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .page { padding-inline: 0.9rem; }
+      .profile-meta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">AT</div>
+        <span>AgentTrust</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Landing</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+      </nav>
+      <div class="nav-user">
+        <div class="user-pill">
+          👤 <span id="userNameNav">Jane Mwangi</span>
+        </div>
+        <span class="logout-link" onclick="logout()">Logout</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- MAIN COLUMN -->
+    <section class="main-column">
+      <!-- Profile summary -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Your agent profile</h2>
+            <p class="card-sub">This section summarises your public profile as clients would see it.</p>
+          </div>
+          <span class="tag">Profile preview</span>
+        </div>
+
+        <div class="profile-top">
+          <div class="avatar" id="avatarInitials">JM</div>
+          <div>
+            <div class="profile-name" id="userNameHeading">Jane Mwangi</div>
+            <div class="profile-role">Licensed Realtor • Student housing & apartments</div>
+            <div class="pill-green">
+              ✅ Verified (concept) • Appears in “Legit agents” search
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-meta">
+          <div class="meta-box">
+            <div class="meta-label">Location</div>
+            <div class="meta-value">Nairobi, Kenya</div>
+            <div class="meta-sub">Main areas: Westlands, Kilimani, CBD</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Experience</div>
+            <div class="meta-value">7+ years</div>
+            <div class="meta-sub">120+ deals closed</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Worked with</div>
+            <div class="meta-value">ABC Developers</div>
+            <div class="meta-sub">XYZ University Housing, Prime Homes</div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn btn-primary">✏️ Edit profile (concept)</button>
+          <button class="btn">📄 Add new achievement</button>
+          <button class="btn">🏘 Add featured property</button>
+        </div>
+      </article>
+
+      <!-- Achievements & linked people -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Achievements & connections</h2>
+            <p class="card-sub">Static demo showing how you’d present your work.</p>
+          </div>
+          <span class="tag">What clients will see</span>
+        </div>
+
+        <ul class="list">
+          <li>
+            <span class="highlight-text">Student housing specialist:</span>
+            helped place 200+ students into hostels near major universities.
+          </li>
+          <li>
+            <span class="highlight-text">Key projects:</span>
+            ABC Apartments (Westlands), CityView Towers (CBD), GreenCourt Hostels (Rongai).
+          </li>
+          <li>
+            <span class="highlight-text">Worked with organisations:</span>
+            XYZ University Housing Office, Prime Homes Developers, SafeHostels Ltd.
+          </li>
+          <li>
+            <span class="highlight-text">Awards:</span>
+            “Top Letting Agent – 2024” (ABC Developers), “Most Reliable Agent – Student Housing Awards”.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Recent activity -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recent activity</h2>
+            <p class="card-sub">Demo of the actions you might see as an agent.</p>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Updated profile achievements.</span>
+            </div>
+            <span class="activity-time">5 mins ago</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Added “Bedsitters near XYZ University” to featured.</span>
+            </div>
+            <span class="activity-time">Today</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Client viewed your profile from Juja search.</span>
+            </div>
+            <span class="activity-time">Yesterday</span>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-dot"></div>
+              <span>Client bookmarked your profile.</span>
+            </div>
+            <span class="activity-time">2 days ago</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SIDE COLUMN -->
+    <aside class="side-column">
+      <!-- Quick tips -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Make your profile stand out</h2>
+            <p class="card-sub">Hints for what agents should include.</p>
+          </div>
+          <span class="tag">Tips</span>
+        </div>
+
+        <ul class="list">
+          <li><span class="highlight-text">Be specific</span> about areas you cover (estates, towns, etc.).</li>
+          <li><span class="highlight-text">List real achievements</span>: number of deals, years of experience.</li>
+          <li><span class="highlight-text">Mention people/organisations</span> you’ve worked with to build trust.</li>
+          <li><span class="highlight-text">Use simple language</span> so clients clearly understand your value.</li>
+        </ul>
+      </section>
+
+      <!-- Concept: how clients see legit agents -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">How clients discover you</h2>
+            <p class="card-sub">Summary of the client side of the platform.</p>
+          </div>
+        </div>
+
+        <p class="card-sub" style="margin-bottom:0.5rem;">
+          On the client side (not implemented here), users would:
+        </p>
+        <ul class="list" style="margin-bottom:0.7rem;">
+          <li>Search agents by location or specialization.</li>
+          <li>Filter to “Verified agents only”.</li>
+          <li>Open your profile and see your achievements.</li>
+          <li>Contact you using the phone/email you provided.</li>
+        </ul>
+
+        <span class="mini-badge">This dashboard is a frontend-only prototype for the lab.</span>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    AgentTrust – Agent Dashboard Prototype · Frontend only, static data.
+  </footer>
+
+  <script>
+    // Defensive inline script: waits for DOM and checks elements before updating
+    document.addEventListener('DOMContentLoaded', () => {
+      const userName = "Jane Mwangi"; // replace with server/session value in real app
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('userNameNav', userName);
+      setText('userNameHeading', userName);
+
+      // Set initials in avatar (safe if name missing or avatar element absent)
+      const avatarEl = document.getElementById('avatarInitials');
+      if (avatarEl && typeof userName === 'string' && userName.trim().length > 0) {
+        const initials = userName.split(" ").map(n => n[0] || '').join("").toUpperCase();
+        avatarEl.textContent = initials;
+      }
+    });
+
+    // Keep logout available as a global function for inline onclick handlers
+    window.logout = function() {
+      alert("Logout simulated. Redirecting to landing page...");
+      window.location.href = "index.html";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AgentTrust – Find Legit Real Estate Agents</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #f3f4f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e5e7eb;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-nav-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-nav-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-nav:hover {
+      background: #e5e7eb;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1100px;
+      margin: 2rem auto 1.5rem;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e0f2fe;
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.75rem;
+      color: #0369a1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 2.7rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      max-width: 33rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: #d1d5db;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #e5e7eb;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.1);
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .profile-preview {
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.82rem;
+      margin-bottom: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .profile-preview:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .profile-name {
+      font-weight: 600;
+    }
+
+    .profile-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .profile-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+    }
+
+    .badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .badge-orange {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .card-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card .btn-secondary {
+      width: 100%;
+      justify-content: center;
+      border-color: #d1d5db;
+      background: #f9fafb;
+      font-size: 0.85rem;
+    }
+
+    .hero-card .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 0.9rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.86rem;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .card small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .card ul {
+      margin-top: 0.25rem;
+      padding-left: 1rem;
+      color: var(--muted);
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: white;
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .cta h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cta p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      max-width: 24rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-light {
+      background: white;
+      color: #1f2937;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: white;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 90%;
+      padding: 1.3rem 1.4rem 1.1rem;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+      border: 1px solid #e5e7eb;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .modal-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-list {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-contacts {
+      font-size: 0.83rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-contacts span {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .modal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      margin-top: 0.3rem;
+    }
+
+    .testimonial {
+      border-left: 3px solid #e5e7eb;
+      padding-left: 0.6rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .testimonial strong {
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        margin-top: 1.25rem;
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon">AT</div>
+        <span>AgentTrust</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#why">Why legit agents?</a>
+        <a href="#agents">Sample profiles</a>
+      </nav>
+      <div class="nav-auth">
+        <a href="login.html" class="btn-nav">Login</a>
+        <a href="register.html" class="btn-nav btn-nav-primary">I'm an agent</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">
+        🏘 Real Estate • Trusted Agents Platform
+      </div>
+      <h1>
+        Find <span>legit real estate agents</span> with real achievements.
+      </h1>
+      <p class="hero-subtitle">
+        AgentTrust is a frontend prototype for a platform that helps clients discover
+        verified realtors, see their experience, achievements, and connections, and avoid
+        random, unregulated “agents” on social media.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary">I’m an agent – create profile</a>
+        <a href="login.html" class="btn btn-outline">I’m a client – sign in</a>
+      </div>
+
+      <p class="hero-note">
+        Agents can showcase years of experience, deals closed, areas covered, and people/companies
+        they’ve worked with. Clients get one place to find trusted professionals.
+      </p>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="hero-card-title">Agent profile preview</div>
+        <span class="hero-card-tag">Verified agent ✅</span>
+      </div>
+      <!-- CLICKABLE PROFILE -->
+      <div id="janePreview" class="profile-preview" role="button" aria-label="Open full profile for Jane Mwangi">
+        <div class="profile-top">
+          <div class="avatar">JM</div>
+          <div>
+            <div class="profile-name">Jane Mwangi</div>
+            <div class="profile-role">Licensed Realtor • 7 years</div>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <span>Area: Nairobi, Kenya</span>
+          <span>Deals closed: 120+</span>
+        </div>
+        <div class="profile-badges">
+          <span class="badge">Worked with: ABC Developers</span>
+          <span class="badge-orange">Student housing specialist</span>
+          <span class="badge">Avg rating: ★ 4.8</span>
+        </div>
+      </div>
+      <p class="card-note">
+        Click on Jane’s profile above or use the button below to see her full achievements,
+        contacts, and recommendations (demo modal).
+      </p>
+      <button id="viewJaneBtn" class="btn btn-secondary">
+        View Jane’s full profile
+      </button>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section id="why" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Why a platform for legit agents?</h2>
+        <p>
+          Anyone can call themselves an “agent”. AgentTrust focuses on real realtors with
+          track records, not anonymous numbers on WhatsApp.
+        </p>
+      </div>
+      <span class="tag">Problem & need</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Unregulated “agents”</h3>
+        <small>Scams, fake listings, lost money</small>
+        <p>
+          Many clients pay deposits or viewing fees to people with no office, no license,
+          and no professional history.
+        </p>
+      </div>
+      <div class="card">
+        <h3>No clear realtor profiles</h3>
+        <small>Experience & deals are invisible</small>
+        <p>
+          It’s hard to see an agent’s years of experience, closed deals, or projects
+          they’ve worked on in one place.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Broken trust in the industry</h3>
+        <small>Good agents also suffer</small>
+        <p>
+          Honest agents are mixed with scammers, making it hard for clients to know whom
+          to trust.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="section">
+    <div class="section-header">
+      <div>
+        <h2>How AgentTrust would work (concept)</h2>
+        
+      </div>
+      <span class="tag">Flow</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>1. Agent signs up</h3>
+        <p>
+          Agent fills a registration form with name, email, gender, password, plus extra details
+          like license ID, years of experience, and areas of specialization.
+        </p>
+      </div>
+      <div class="card">
+        <h3>2. Profile & achievements</h3>
+        <p>
+          Agent adds achievements (deals closed, projects, awards) and people/companies
+          they’ve worked with – all visible on their profile.
+        </p>
+      </div>
+      <div class="card">
+        <h3>3. Clients browse and connect</h3>
+        <p>
+          Clients can login, search agents by location or specialization, and choose from
+          transparent, verified profiles.
+        </p>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <footer>
+    AgentTrust – Real Estate Agent Discovery Prototype · Frontend only (no backend yet).
+  </footer>
+
+  <!-- JANE MWANGI MODAL -->
+  <div id="janeModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Jane Mwangi – Full Profile</div>
+          <p class="modal-sub">
+            Licensed Realtor • 7+ years · Student housing & apartments · Nairobi, Kenya
+          </p>
+          <div class="modal-tag">✅ Legit agent – rich profile</div>
+        </div>
+        <button class="modal-close" id="closeJaneModal" aria-label="Close profile">&times;</button>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Contacts</div>
+        <div class="modal-contacts">
+          <span><strong>Phone:</strong> +254 712 345 678</span>
+          <span><strong>Email:</strong> jane.mwangi@example.com</span>
+          <span><strong>Agency:</strong> ABC Developers – Partner Agent</span>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Key achievements</div>
+        <ul class="modal-list">
+          <li>Closed <strong>120+ successful rental and sale deals</strong> in Nairobi.</li>
+          <li>Specialized in <strong>student housing</strong> around major universities.</li>
+          <li>Lead agent for <strong>ABC Apartments (Westlands)</strong> and <strong>CityView Towers (CBD)</strong>.</li>
+          <li>Helped place over <strong>200 students</strong> into safe, affordable hostels.</li>
+          <li>Awarded <strong>“Top Letting Agent – 2024”</strong> by ABC Developers.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">People & organisations she has worked with</div>
+        <ul class="modal-list">
+          <li><strong>XYZ University Housing Office</strong> – official off-campus housing partner.</li>
+          <li><strong>Prime Homes Developers</strong> – sales & lettings for new developments.</li>
+          <li><strong>SafeHostels Ltd</strong> – placement of students and young professionals.</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Recommendations from clients</div>
+
+        <div class="testimonial">
+          <strong>Brian – Student, Juja:</strong><br />
+          “Jane helped me find a hostel close to campus in 2 days. No fake photos, no hidden fees.
+          I felt safe working with her.”
+        </div>
+
+        <div class="testimonial">
+          <strong>Linda & Mark – Young couple:</strong><br />
+          “We viewed three apartments that exactly matched what we described. Jane was transparent
+          about all costs and the process.”
+        </div>
+
+        <div class="testimonial">
+          <strong>ABC Developers (Landlord):</strong><br />
+          “Professional, punctual, and brings qualified tenants. We trust Jane with all our
+          Westlands listings.”
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple modal logic for Jane Mwangi profile
+    const janePreview = document.getElementById('janePreview');
+    const viewJaneBtn = document.getElementById('viewJaneBtn');
+    const janeModal = document.getElementById('janeModal');
+    const closeJaneModal = document.getElementById('closeJaneModal');
+
+    function openJaneModal() {
+      janeModal.classList.add('active');
+      janeModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeJane() {
+      janeModal.classList.remove('active');
+      janeModal.setAttribute('aria-hidden', 'true');
+    }
+
+    janePreview.addEventListener('click', openJaneModal);
+    viewJaneBtn.addEventListener('click', openJaneModal);
+    closeJaneModal.addEventListener('click', closeJane);
+
+    // Close when clicking outside modal
+    janeModal.addEventListener('click', function (e) {
+      if (e.target === janeModal) {
+        closeJane();
+      }
+    });
+
+    // ESC key support
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeJane();
+      }
+    });
+  </script>
+</body>
+</html>
